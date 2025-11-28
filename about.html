@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Luxury Real Estate</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(78, 205, 196, 0.3));
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #ffffff !important;
+            cursor: pointer;
+            z-index: 1200;
+        }
+
+        /* Section Styles */
+        section {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 5rem;
+        }
+
+        .section-content {
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            color: #4ecdc4;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid #4ecdc4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow {
+            background: rgba(78, 205, 196, 0.4);
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Section 1: Hero About */
+        .hero-about {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: #4ecdc4;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #b0b0b0;
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4ecdc4, #ffe66d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+
+        /* Section 2: Our Story */
+        .story-section {
+            background: #0a0a0a;
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .story-image-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .story-image-wrapper:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(78, 205, 196, 0.3);
+        }
+
+        .story-image-wrapper:nth-child(1) {
+            grid-column: 1 / 3;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-image-wrapper:hover .story-image {
+            transform: scale(1.1);
+        }
+
+        .story-text h3 {
+            font-size: 2.5rem;
+            color: #4ecdc4;
+            margin-bottom: 2rem;
+        }
+
+        .story-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(78, 205, 196, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+        }
+
+        .highlight-text h4 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-text p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Section 3: Mission & Values */
+        .mission-section {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(255, 230, 109, 0.05));
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b6b;
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.3);
+        }
+
+        .mission-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card h3 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Section 4: Meet Our Team */
+        .team-section {
+            background: #0a0a0a;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: #4ecdc4;
+            box-shadow: 0 20px 50px rgba(78, 205, 196, 0.3);
+        }
+
+        .team-image-wrapper {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+        }
+
+        .team-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+        }
+
+        .team-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: #4ecdc4;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-icon:hover {
+            background: rgba(78, 205, 196, 0.2);
+            border-color: #4ecdc4;
+            transform: translateY(-5px);
+        }
+
+        /* Section 5: Achievements & Gallery */
+        .achievements-section {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.05), rgba(255, 107, 107, 0.05));
+        }
+
+        .achievements-content {
+            margin-top: 3rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05);
+            border-color: #ffe66d;
+            box-shadow: 0 20px 50px rgba(255, 230, 109, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .achievement-title {
+            font-size: 1.5rem;
+            color: #ffe66d;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-description {
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(78, 205, 196, 0.4);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-description {
+            color: #4ecdc4;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Button */
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #44a5a5);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(78, 205, 196, 0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #4ecdc4;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #4ecdc4;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(78, 205, 196, 0.3));
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 60%;
+            background: rgba(78, 205, 196, 0.1);
+            border: 0px solid rgba(78, 205, 196, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: rgba(78, 205, 196, 0.2);
+            border-color: #4ecdc4;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transition: right 0.3s ease;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 1100;
+                align-items: flex-start;
+                gap: 0;
+                overflow-y: auto;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                display: block;
+            }
+
+            .nav-menu a {
+                display: block;
+                width: 100%;
+                padding: 1rem 0;
+                text-align: left;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            /* Mobile Dropdown Styles */
+            .dropdown {
+                width: 100%;
+            }
+
+            .dropdown-toggle {
+                width: 100%;
+                justify-content: space-between;
+                padding: 1rem 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 0;
+                visibility: hidden;
+                max-height: 0;
+                overflow: hidden;
+                transform: none;
+                transition: all 0.3s ease;
+                background: rgba(78, 205, 196, 0.1);
+                border: none;
+                border-radius: 8px;
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                max-height: 200px;
+                padding: 0.5rem 0;
+            }
+
+            .dropdown-menu li {
+                width: 100%;
+            }
+
+            .dropdown-menu a {
+                padding: 0.8rem 1.5rem;
+                display: block;
+                width: 100%;
+            }
+
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid, .mission-grid, .team-grid, .achievements-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-images {
+                order: 2;
+            }
+
+            .story-text {
+                order: 1;
+            }
+            /* Center story heading on mobile */
+            .story-text,
+            .story-text h3 {
+                text-align: center;
+            }
+
+            /* Center footer content in mobile */
+            .footer-content {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+
+            .footer-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-logo {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .newsletter-form {
+                justify-content: center;
+            }
+            /* Center CTA buttons on mobile */
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                display: flex;
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Header -->
+  <header class="header">
+   <div class="header-content">
+    <div class="logo-container"><a href="index.html"><img src="images/logo.webp" alt="Real Estate Logo" class="logo" onerror="this.style.display='none'"></a>
+    </div>
+    <nav>
+     <ul class="nav-menu" id="navMenu">
+      <li class="dropdown">
+       <a href="index.html" class="dropdown-toggle">Home <span class="dropdown-arrow"></span></a>
+       <ul class="dropdown-menu">
+        
+       </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      
+      <li><a href="login.html">Login/Signup</a></li>
+     </ul>
+    </nav><button class="mobile-toggle" id="mobileToggle">☰</button>
+   </div>
+  </header><!-- Section 1: Hero About -->
+  <section class="hero-about">
+   <div class="section-content">
+    <div class="hero-content">
+     <h1 class="section-title" id="heroTitle">About Us</h1>
+     <p class="hero-tagline" id="heroSubtitle">Building Dreams Since 2005</p>
+     <p class="hero-description">We are a team of passionate real estate professionals dedicated to transforming your property dreams into reality. With nearly two decades of experience, we've helped thousands of families find their perfect homes and investors discover lucrative opportunities.</p>
+     <div class="stats-grid">
+      <div class="stat-item">
+       <div class="stat-number">
+        18+
+       </div>
+       <div class="stat-label">
+        Years Experience
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        5,000+
+       </div>
+       <div class="stat-label">
+        Happy Clients
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        $2B+
+       </div>
+       <div class="stat-label">
+        Properties Sold
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        150+
+       </div>
+       <div class="stat-label">
+        Expert Agents
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Section 2: Our Story -->
+  <section class="story-section">
+   <div class="section-content">
+    <h2 class="section-title" id="storyTitle">Our Story</h2>
+    <p class="section-subtitle">From humble beginnings to industry leaders</p>
+    <div class="story-container">
+     <div class="story-images">
+      <div class="story-image-wrapper"><img src="images/2.webp" alt="Our Journey" class="story-image" onerror="this.style.display='none'">
+      </div>
+      <div class="story-image-wrapper"><img src="images/3.webp" alt="Our Office" class="story-image" onerror="this.style.display='none'">
+      </div>
+      <div class="story-image-wrapper"><img src="images/4.webp" alt="Our Team" class="story-image" onerror="this.style.display='none'">
+      </div>
+     </div>
+     <div class="story-text">
+      <h3>A Legacy of Excellence</h3>
+      <p>Founded in 2005 by visionary real estate entrepreneur James Mitchell, our company started with a simple mission: to revolutionize the way people buy and sell properties. What began as a small office with just five agents has grown into a nationwide network of over 150 professionals.</p>
+      <p>Through market ups and downs, we've maintained our commitment to integrity, innovation, and exceptional client service. Our success isn't measured just in transactions, but in the lasting relationships we build and the communities we serve.</p>
+      <div class="story-highlights">
+       <div class="highlight-item">
+        <div class="highlight-icon">
+         🏆
+        </div>
+        <div class="highlight-text">
+         <h4>Award-Winning Service</h4>
+         <p>Recognized as Top Real Estate Agency 5 years running</p>
+        </div>
+       </div>
+       <div class="highlight-item">
+        <div class="highlight-icon">
+         🌟
+        </div>
+        <div class="highlight-text">
+         <h4>Client-Centric Approach</h4>
+         <p>98% client satisfaction rate and countless referrals</p>
+        </div>
+       </div>
+       <div class="highlight-item">
+        <div class="highlight-icon">
+         💡
+        </div>
+        <div class="highlight-text">
+         <h4>Innovation Leaders</h4>
+         <p>First to adopt virtual tours and AI-powered property matching</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Section 3: Mission & Values -->
+  <section class="mission-section">
+   <div class="section-content">
+    <h2 class="section-title" id="missionTitle">Our Mission &amp; Values</h2>
+    <p class="section-subtitle">The principles that guide everything we do</p>
+    <div class="mission-grid">
+     <div class="mission-card">
+      <div class="mission-icon">
+       🎯
+      </div>
+      <h3>Our Mission</h3>
+      <p>To empower every client with the knowledge, tools, and expertise needed to make confident real estate decisions that positively impact their lives and financial futures.</p>
+     </div>
+     <div class="mission-card">
+      <div class="mission-icon">
+       💎
+      </div>
+      <h3>Integrity First</h3>
+      <p>We conduct business with unwavering honesty and transparency. Your trust is our most valuable asset, and we protect it fiercely through ethical practices and open communication.</p>
+     </div>
+     <div class="mission-card">
+      <div class="mission-icon">
+       🤝
+      </div>
+      <h3>Client Excellence</h3>
+      <p>Every client deserves exceptional service. We go above and beyond to understand your unique needs and deliver personalized solutions that exceed expectations.</p>
+     </div>
+     <div class="mission-card">
+      <div class="mission-icon">
+       🚀
+      </div>
+      <h3>Innovation</h3>
+      <p>We embrace cutting-edge technology and creative solutions to streamline the real estate process, making it more efficient, transparent, and enjoyable for everyone involved.</p>
+     </div>
+     <div class="mission-card">
+      <div class="mission-icon">
+       🌍
+      </div>
+      <h3>Community Impact</h3>
+      <p>We believe in giving back. Through charitable initiatives and community involvement, we strive to make a positive difference in the neighborhoods we serve.</p>
+     </div>
+     <div class="mission-card">
+      <div class="mission-icon">
+       📈
+      </div>
+      <h3>Continuous Growth</h3>
+      <p>We invest in ongoing education and professional development, ensuring our team stays ahead of market trends and delivers cutting-edge expertise to our clients.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Section 4: Meet Our Team -->
+  <section class="team-section">
+   <div class="section-content">
+    <h2 class="section-title" id="teamTitle">Meet Our Team</h2>
+    <p class="section-subtitle">The experts behind your real estate success</p>
+    <div class="team-grid">
+     <div class="team-card">
+      <div class="team-image-wrapper"><img src="images/leader3.webp" alt="Team Member" class="team-image" onerror="this.style.display='none'">
+      </div>
+      <div class="team-info">
+       <h3 class="team-name">James Mitchell</h3>
+       <p class="team-role">Founder &amp; CEO</p>
+       <p class="team-bio">With 20+ years of experience, James leads our vision of transforming the real estate industry through innovation and exceptional service.</p>
+       <div class="team-contact">
+        <div class="contact-icon">
+         📧
+        </div>
+        <div class="contact-icon">
+         💼
+        </div>
+        <div class="contact-icon">
+         📱
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="team-card">
+      <div class="team-image-wrapper"><img src="images/leader5.webp" alt="Team Member" class="team-image" onerror="this.style.display='none'">
+      </div>
+      <div class="team-info">
+       <h3 class="team-name">Sarah Chen</h3>
+       <p class="team-role">Director of Operations</p>
+       <p class="team-bio">Sarah oversees our daily operations, ensuring every transaction runs smoothly and every client receives world-class service.</p>
+       <div class="team-contact">
+        <div class="contact-icon">
+         📧
+        </div>
+        <div class="contact-icon">
+         💼
+        </div>
+        <div class="contact-icon">
+         📱
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="team-card">
+      <div class="team-image-wrapper"><img src="images/md.webp" alt="Team Member" class="team-image" onerror="this.style.display='none'">
+      </div>
+      <div class="team-info">
+       <h3 class="team-name">Michael Rodriguez</h3>
+       <p class="team-role">Senior Investment Advisor</p>
+       <p class="team-bio">Michael specializes in luxury properties and investment opportunities, helping clients maximize their real estate portfolios.</p>
+       <div class="team-contact">
+        <div class="contact-icon">
+         📧
+        </div>
+        <div class="contact-icon">
+         💼
+        </div>
+        <div class="contact-icon">
+         📱
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Section 5: Achievements & Gallery -->
+  <section class="achievements-section">
+   <div class="section-content">
+    <h2 class="section-title" id="achievementsTitle">Our Achievements</h2>
+    <p class="section-subtitle">Celebrating milestones and success stories</p>
+    <div class="achievements-content">
+     <div class="achievements-grid">
+      <div class="achievement-card">
+       <div class="achievement-icon">
+        🏅
+       </div>
+       <h3 class="achievement-title">Top Agency Award</h3>
+       <p class="achievement-description">National Real Estate Excellence Award 2023</p>
+      </div>
+      <div class="achievement-card">
+       <div class="achievement-icon">
+        ⭐
+       </div>
+       <h3 class="achievement-title">5-Star Rated</h3>
+       <p class="achievement-description">Consistently rated 5 stars by clients on all platforms</p>
+      </div>
+      <div class="achievement-card">
+       <div class="achievement-icon">
+        💼
+       </div>
+       <h3 class="achievement-title">Industry Leaders</h3>
+       <p class="achievement-description">Featured in Forbes Top 100 Real Estate Companies</p>
+      </div>
+      <div class="achievement-card">
+       <div class="achievement-icon">
+        🌟
+       </div>
+       <h3 class="achievement-title">Innovation Award</h3>
+       <p class="achievement-description">PropTech Innovation Award for Virtual Tours</p>
+      </div>
+     </div>
+     <h3 class="section-subtitle" style="margin-top: 4rem; margin-bottom: 1rem;">Our Portfolio Gallery</h3>
+     <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/8.webp" alt="Gallery" class="gallery-image" onerror="this.style.display='none'">
+       <div class="gallery-overlay">
+        <h4 class="gallery-title">Luxury Estates</h4>
+        <p class="gallery-description">Premium residential properties</p>
+       </div>
+      </div>
+      <div class="gallery-item"><img src="images/9.webp" alt="Gallery" class="gallery-image" onerror="this.style.display='none'">
+       <div class="gallery-overlay">
+        <h4 class="gallery-title">Urban Living</h4>
+        <p class="gallery-description">Modern city apartments</p>
+       </div>
+      </div>
+      <div class="gallery-item"><img src="images/10.webp" alt="Gallery" class="gallery-image" onerror="this.style.display='none'">
+       <div class="gallery-overlay">
+        <h4 class="gallery-title">Commercial Spaces</h4>
+        <p class="gallery-description">Prime business locations</p>
+       </div>
+      </div>
+     </div>
+     <div class="cta-buttons">
+        <a href="home2.html" class="btn btn-primary">View Properties</a>
+        <a href="services.html" class="btn btn-primary">Our Services</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+ <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-section"><a href="index.html"><img src="images/logo.webp" alt="Logo" class="footer-logo" onerror="this.style.display='none'"></a>
+     <p>Your trusted partner in luxury real estate. We deliver excellence in every transaction and exceed expectations with personalized service.</p>
+     <div class="footer-social">
+      <a href="#" class="social-icon">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" class="social-icon">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="#" class="social-icon">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+      </a>
+      <a href="#" class="social-icon">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.713l-11.985-9.713h23.971l-11.986 9.713zm-5.425-1.822l-6.575-5.329v12.501l6.575-7.172zm10.85 0l6.575 7.172v-12.501l-6.575 5.329zm-1.557 1.261l-3.868 3.135-3.868-3.135-8.11 8.848h23.956l-8.11-8.848z"/></svg>
+      </a>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Quick Links</h3><a href="index.html">Home</a> <a href="about.html">About Us</a> <a href="services.html">Services</a> <a href="blog.html">Blog</a> <a href="dashboard.html">Dashboard</a> <a href="home2.html">More Properties</a>
+    </div>
+    <div class="footer-section">
+     <h3>Properties</h3><a href="home2.html">Residential</a> <a href="home2.html">Commercial</a> <a href="home2.html">Luxury Estates</a> <a href="home2.html">Rentals</a> <a href="home2.html">Investment</a>
+    </div>
+    <div class="footer-section">
+     <h3>Contact Us</h3>
+     <p>📧 info@luxuryrealty.com</p>
+     <p>📱 +1 (555) 123-4567</p>
+     <p>📍 123 Luxury Avenue, Suite 100<br>
+      Beverly Hills, CA 90210</p>
+     <p>🕒 Mon-Fri: 9AM - 6PM<br>
+      Sat-Sun: 10AM - 4PM</p>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p id="footerCopyright">© 2024 Luxury Real Estate. All rights reserved. | <a href="#" style="color: #4ecdc4;">Privacy Policy</a> | <a href="#" style="color: #4ecdc4;">Terms of Service</a></p>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            hero_title: "About Us",
+            hero_subtitle: "Building Dreams Since 2005",
+            story_title: "Our Story",
+            mission_title: "Our Mission & Values",
+            team_title: "Meet Our Team",
+            achievements_title: "Our Achievements",
+            footer_copyright: "© 2024 Luxury Real Estate. All rights reserved. | Privacy Policy | Terms of Service",
+            background_color: "#0a0a0a",
+            primary_color: "#4ecdc4",
+            secondary_color: "#ff6b6b",
+            text_color: "#ffffff",
+            accent_color: "#ffe66d",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+
+            const heroTitle = document.getElementById('heroTitle');
+            if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+            const storyTitle = document.getElementById('storyTitle');
+            if (storyTitle) storyTitle.textContent = config.story_title || defaultConfig.story_title;
+
+            const missionTitle = document.getElementById('missionTitle');
+            if (missionTitle) missionTitle.textContent = config.mission_title || defaultConfig.mission_title;
+
+            const teamTitle = document.getElementById('teamTitle');
+            if (teamTitle) teamTitle.textContent = config.team_title || defaultConfig.team_title;
+
+            const achievementsTitle = document.getElementById('achievementsTitle');
+            if (achievementsTitle) achievementsTitle.textContent = config.achievements_title || defaultConfig.achievements_title;
+
+            const footerCopyright = document.getElementById('footerCopyright');
+            if (footerCopyright) footerCopyright.textContent = config.footer_copyright || defaultConfig.footer_copyright;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            window.elementSdk.setConfig({ primary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            window.elementSdk.setConfig({ secondary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            window.elementSdk.setConfig({ accent_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["story_title", config.story_title || defaultConfig.story_title],
+                ["mission_title", config.mission_title || defaultConfig.mission_title],
+                ["team_title", config.team_title || defaultConfig.team_title],
+                ["achievements_title", config.achievements_title || defaultConfig.achievements_title],
+                ["footer_copyright", config.footer_copyright || defaultConfig.footer_copyright]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Smooth scroll functionality
+        function scrollToNext() {
+            const sections = document.querySelectorAll('section');
+            const currentScroll = window.pageYOffset;
+            
+            for (let section of sections) {
+                const sectionTop = section.offsetTop;
+                if (sectionTop > currentScroll + 100) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                    break;
+                }
+            }
+        }
+
+        function scrollToSection(index) {
+            const sections = document.querySelectorAll('section');
+            if (sections[index]) {
+                sections[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Dropdown toggle for mobile
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const dropdown = toggle.closest('.dropdown');
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking a non-dropdown link
+        document.querySelectorAll('.nav-menu a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        // Redirect all buttons and footer links to 404 page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirect all buttons except dropdown toggles
+            document.querySelectorAll('.btn:not(.dropdown-toggle), button.btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+
+            // Redirect all footer links
+            document.querySelectorAll('.footer a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+
+            // Redirect social media links
+            document.querySelectorAll('.social-icon, .footer-social a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+            // Redirect team contact icons to 404 page
+            document.querySelectorAll('.contact-icon').forEach(icon => {
+                icon.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a517991e6127fc8',t:'MTc2NDI0NDkyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

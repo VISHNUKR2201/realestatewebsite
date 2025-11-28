@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | Premium Real Estate</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="animated-bg">
+    <div class="error-page">
+        <div class="error-container glass glow">
+            <div class="error-logo">
+                <img src="images/logo.webp" alt="Company Logo">
+            </div>
+            
+            <div class="error-content">
+                <div class="error-animation">
+                    <div class="floating-house">
+                        <i class="fas fa-home"></i>
+                    </div>
+                </div>
+                
+                <h1 class="error-title">Coming Soon</h1>
+                <h2 class="error-subtitle">This content is coming soon!</h2>
+                <p class="error-message">
+                    We're excited to announce that this feature is currently in development. 
+                    Stay tuned for amazing new real estate tools and services.
+                </p>
+                
+                <div class="error-buttons">
+                    <button class="btn btn-primary" onclick="location.href='home2.html'">
+                        <i class="fas fa-arrow-left"></i> Back to Home 2
+                    </button>
+                    <button class="btn btn-outline" onclick="location.href='index.html'">
+                        <i class="fas fa-home"></i> Main Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .error-container {
+            text-align: center;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--glass-border);
+        }
+        
+        .error-logo img {
+            height: 60px;
+            margin-bottom: 2rem;
+        }
+        
+        .error-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+        
+        .error-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .error-message {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .error-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .floating-house {
+            font-size: 4rem;
+            color: var(--primary-color);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
